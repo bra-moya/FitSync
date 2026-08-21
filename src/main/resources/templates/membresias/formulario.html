@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Plan de membresia - FitSync</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+    <nav th:replace="~{fragments/navbar :: navbar}"></nav>
+
+    <div class="container" style="max-width: 600px;">
+        <div class="card shadow">
+            <div class="card-header bg-primary text-white">
+                <h2 class="mb-0" th:text="${membresia.idMembresia == null} ? 'Nuevo plan de membresia' : 'Editar plan'"></h2>
+            </div>
+            <div class="card-body">
+                <form th:action="@{/membresias/guardar}" th:object="${membresia}" method="post">
+                    <input type="hidden" th:field="*{idMembresia}">
+
+                    <div class="mb-3">
+                        <label class="form-label">Nombre</label>
+                        <input type="text" class="form-control" th:field="*{nombreMembresia}"
+                               th:classappend="${#fields.hasErrors('nombreMembresia')} ? 'is-invalid'">
+                        <div class="invalid-feedback" th:if="${#fields.hasErrors('nombreMembresia')}" th:errors="*{nombreMembresia}"></div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Descripcion</label>
+                        <textarea class="form-control" th:field="*{descripcion}"></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Precio</label>
+                        <input type="number" step="0.01" class="form-control" th:field="*{precio}"
+                               th:classappend="${#fields.hasErrors('precio')} ? 'is-invalid'">
+                        <div class="invalid-feedback" th:if="${#fields.hasErrors('precio')}" th:errors="*{precio}"></div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Duracion (dias)</label>
+                        <input type="number" class="form-control" th:field="*{duracionDias}"
+                               th:classappend="${#fields.hasErrors('duracionDias')} ? 'is-invalid'">
+                        <div class="invalid-feedback" th:if="${#fields.hasErrors('duracionDias')}" th:errors="*{duracionDias}"></div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Guardar</button>
+                    <a th:href="@{/membresias}" class="btn btn-secondary">Cancelar</a>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

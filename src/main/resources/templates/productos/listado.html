@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head>
     <meta charset="UTF-8">
     <title th:text="${titulo}">Inventario de Productos</title>
@@ -7,23 +7,25 @@
 </head>
 <body class="bg-light">
 
-    <div class="container mt-5">
+    <nav th:replace="~{fragments/navbar :: navbar}"></nav>
+
+    <div class="container">
         <div class="card shadow">
-            <div class="card-header bg-primary text-white">
-                <h2 class="mb-0">Gestion de Inventario - Gimnasio</h2>
+            <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+                <h2 class="mb-0" th:text="#{productos.titulo}">Gestion de Inventario - Gimnasio</h2>
+                <a sec:authorize="hasRole('ADMIN')" th:href="@{/productos/nuevo}" class="btn btn-light btn-sm" th:text="#{productos.nuevo}">+ Nuevo producto</a>
             </div>
             <div class="card-body">
-                <h4 class="card-title mb-4" th:text="${titulo}"></h4>
-
                 <table class="table table-striped table-hover align-middle">
                     <thead class="table-dark">
                         <tr>
-                            <th>ID</th>
-                            <th>Nombre</th>
-                            <th>Categoria</th>
-                            <th>Descripcion</th>
-                            <th>Precio</th>
-                            <th>Stock</th>
+                            <th th:text="#{productos.col.id}">ID</th>
+                            <th th:text="#{productos.col.nombre}">Nombre</th>
+                            <th th:text="#{productos.col.categoria}">Categoria</th>
+                            <th th:text="#{productos.col.descripcion}">Descripcion</th>
+                            <th th:text="#{productos.col.precio}">Precio</th>
+                            <th th:text="#{productos.col.stock}">Stock</th>
+                            <th sec:authorize="hasRole('ADMIN')" th:text="#{productos.col.acciones}">Acciones</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -39,9 +41,16 @@
                                     0
                                 </span>
                             </td>
+                            <td sec:authorize="hasRole('ADMIN')">
+                                <a th:href="@{/productos/editar/{id}(id=${prod.idProducto})}" class="btn btn-sm btn-outline-primary" th:text="#{accion.editar}">Editar</a>
+                                <form th:action="@{/productos/eliminar/{id}(id=${prod.idProducto})}" method="post" class="d-inline"
+                                      onsubmit="return confirm('¿Eliminar este producto?');">
+                                    <button type="submit" class="btn btn-sm btn-outline-danger" th:text="#{accion.eliminar}">Eliminar</button>
+                                </form>
+                            </td>
                         </tr>
                         <tr th:if="${#lists.isEmpty(listaProductos)}">
-                            <td colspan="6" class="text-center text-muted">No hay productos en el inventario.</td>
+                            <td colspan="7" class="text-center text-muted" th:text="#{productos.vacio}">No hay productos en el inventario.</td>
                         </tr>
                     </tbody>
                 </table>

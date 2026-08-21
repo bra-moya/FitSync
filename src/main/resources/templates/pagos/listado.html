@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${titulo}">Pagos</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+    <nav th:replace="~{fragments/navbar :: navbar}"></nav>
+
+    <div class="container">
+        <div class="card shadow">
+            <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+                <h2 class="mb-0" th:text="${titulo}"></h2>
+                <a th:href="@{/pagos/renovar}" class="btn btn-light btn-sm">+ Registrar renovacion</a>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-info">
+                    Total de ingresos por membresias: <strong th:text="'$' + ${totalIngresos}"></strong>
+                </div>
+
+                <table class="table table-striped table-hover align-middle">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>ID</th>
+                            <th>Cliente</th>
+                            <th>Membresia</th>
+                            <th>Monto</th>
+                            <th>Fecha</th>
+                            <th>Metodo</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="pago : ${listaPagos}">
+                            <td th:text="${pago.idPago}"></td>
+                            <td th:text="${pago.inscripcion.usuario.nombreCompleto}"></td>
+                            <td th:text="${pago.inscripcion.membresia.nombreMembresia}"></td>
+                            <td th:text="'$' + ${pago.monto}"></td>
+                            <td th:text="${pago.fechaPago}"></td>
+                            <td th:text="${pago.metodoPago}"></td>
+                        </tr>
+                        <tr th:if="${#lists.isEmpty(listaPagos)}">
+                            <td colspan="6" class="text-center text-muted">No hay pagos registrados.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

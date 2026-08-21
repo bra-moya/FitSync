@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${titulo}">Entrenadores</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+    <nav th:replace="~{fragments/navbar :: navbar}"></nav>
+
+    <div class="container">
+        <div class="card shadow">
+            <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+                <h2 class="mb-0" th:text="${titulo}"></h2>
+                <a sec:authorize="hasRole('ADMIN')" th:href="@{/entrenadores/nuevo}" class="btn btn-light btn-sm">+ Nuevo entrenador</a>
+            </div>
+            <div class="card-body">
+                <table class="table table-striped table-hover align-middle">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>ID</th>
+                            <th>Nombre</th>
+                            <th>Especialidad</th>
+                            <th>Telefono</th>
+                            <th>Estado</th>
+                            <th sec:authorize="hasRole('ADMIN')">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="ent : ${listaEntrenadores}">
+                            <td th:text="${ent.idEntrenador}"></td>
+                            <td th:text="${ent.nombreCompleto}"></td>
+                            <td th:text="${ent.especialidad}"></td>
+                            <td th:text="${ent.telefono}"></td>
+                            <td>
+                                <span th:text="${ent.activo} ? 'Activo' : 'Inactivo'"
+                                      th:classappend="${ent.activo} ? 'badge bg-success' : 'badge bg-secondary'"></span>
+                            </td>
+                            <td sec:authorize="hasRole('ADMIN')">
+                                <a th:href="@{/entrenadores/editar/{id}(id=${ent.idEntrenador})}" class="btn btn-sm btn-outline-primary">Editar</a>
+                                <form th:action="@{/entrenadores/eliminar/{id}(id=${ent.idEntrenador})}" method="post" class="d-inline"
+                                      onsubmit="return confirm('¿Eliminar este entrenador?');">
+                                    <button type="submit" class="btn btn-sm btn-outline-danger">Eliminar</button>
+                                </form>
+                            </td>
+                        </tr>
+                        <tr th:if="${#lists.isEmpty(listaEntrenadores)}">
+                            <td colspan="6" class="text-center text-muted">No hay entrenadores registrados.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

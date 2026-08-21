@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<body>
+<nav th:fragment="navbar" class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+    <div class="container">
+        <a class="navbar-brand" href="#" th:href="@{/productos}" th:text="#{app.nombre}">FitSync</a>
+        <div class="navbar-nav me-auto">
+            <a class="nav-link" th:href="@{/productos}" th:text="#{nav.productos}">Productos</a>
+            <a class="nav-link" th:href="@{/categorias}" th:text="#{nav.categorias}">Categorias</a>
+            <a class="nav-link" th:href="@{/entrenadores}" th:text="#{nav.entrenadores}">Entrenadores</a>
+
+            <!-- Solo el Admin gestiona usuarios, membresias e inscripciones -->
+            <a class="nav-link" sec:authorize="hasRole('ADMIN')" th:href="@{/usuarios}" th:text="#{nav.usuarios}">Usuarios</a>
+            <a class="nav-link" sec:authorize="hasRole('ADMIN')" th:href="@{/membresias}" th:text="#{nav.membresias}">Membresias</a>
+            <a class="nav-link" sec:authorize="hasRole('ADMIN')" th:href="@{/inscripciones}" th:text="#{nav.inscripciones}">Inscripciones</a>
+            <a class="nav-link" sec:authorize="hasRole('ADMIN')" th:href="@{/pagos}" th:text="#{nav.pagos}">Pagos</a>
+
+            <!-- Solo el Cliente ve su propia membresia -->
+            <a class="nav-link" sec:authorize="hasRole('CLIENTE')" th:href="@{/mi-membresia}" th:text="#{nav.mimembresia}">Mi membresia</a>
+        </div>
+        <div class="d-flex align-items-center">
+            <a class="text-light text-decoration-none me-2 small" href="?lang=es">ES</a>
+            <span class="text-light small me-3">/</span>
+            <a class="text-light text-decoration-none me-3 small" href="?lang=en">EN</a>
+            <span class="text-light me-3" sec:authentication="name"></span>
+            <form th:action="@{/logout}" method="post" class="d-inline">
+                <button type="submit" class="btn btn-outline-light btn-sm" th:text="#{nav.cerrarsesion}">Cerrar sesion</button>
+            </form>
+        </div>
+    </div>
+</nav>
+</body>
+</html>

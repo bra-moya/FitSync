@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${titulo}">Categorias</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+    <nav th:replace="~{fragments/navbar :: navbar}"></nav>
+
+    <div class="container">
+        <div class="card shadow">
+            <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+                <h2 class="mb-0" th:text="${titulo}"></h2>
+                <a sec:authorize="hasRole('ADMIN')" th:href="@{/categorias/nueva}" class="btn btn-light btn-sm">+ Nueva categoria</a>
+            </div>
+            <div class="card-body">
+                <table class="table table-striped table-hover align-middle">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>ID</th>
+                            <th>Nombre</th>
+                            <th>Descripcion</th>
+                            <th sec:authorize="hasRole('ADMIN')">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="cat : ${listaCategorias}">
+                            <td th:text="${cat.idCategoria}"></td>
+                            <td th:text="${cat.nombreCategoria}"></td>
+                            <td th:text="${cat.descripcion}"></td>
+                            <td sec:authorize="hasRole('ADMIN')">
+                                <a th:href="@{/categorias/editar/{id}(id=${cat.idCategoria})}" class="btn btn-sm btn-outline-primary">Editar</a>
+                                <form th:action="@{/categorias/eliminar/{id}(id=${cat.idCategoria})}" method="post" class="d-inline"
+                                      onsubmit="return confirm('¿Eliminar esta categoria?');">
+                                    <button type="submit" class="btn btn-sm btn-outline-danger">Eliminar</button>
+                                </form>
+                            </td>
+                        </tr>
+                        <tr th:if="${#lists.isEmpty(listaCategorias)}">
+                            <td colspan="4" class="text-center text-muted">No hay categorias registradas.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

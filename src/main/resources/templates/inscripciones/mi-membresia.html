@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${titulo}">Mi membresia</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+    <nav th:replace="~{fragments/navbar :: navbar}"></nav>
+
+    <div class="container">
+        <div class="card shadow">
+            <div class="card-header bg-primary text-white">
+                <h2 class="mb-0" th:text="${titulo}"></h2>
+            </div>
+            <div class="card-body">
+                <p th:if="${usuario != null}">
+                    Hola, <strong th:text="${usuario.nombreCompleto}"></strong>. Este es tu historial de membresias.
+                </p>
+
+                <table class="table table-striped table-hover align-middle">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Membresia</th>
+                            <th>Inicio</th>
+                            <th>Fin</th>
+                            <th>Estado</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="ins : ${listaInscripciones}">
+                            <td th:text="${ins.membresia.nombreMembresia}"></td>
+                            <td th:text="${ins.fechaInicio}"></td>
+                            <td th:text="${ins.fechaFin}"></td>
+                            <td>
+                                <span th:text="${ins.estado}"
+                                      th:classappend="${ins.estado == 'ACTIVA'} ? 'badge bg-success' : 'badge bg-secondary'"></span>
+                            </td>
+                        </tr>
+                        <tr th:if="${#lists.isEmpty(listaInscripciones)}">
+                            <td colspan="4" class="text-center text-muted">Todavia no tienes ninguna membresia registrada.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

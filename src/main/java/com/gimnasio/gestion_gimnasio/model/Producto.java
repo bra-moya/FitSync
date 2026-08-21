@@ -8,6 +8,10 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
+import jakarta.validation.constraints.PositiveOrZero;
 
 @Entity
 @Table(name = "productos")
@@ -18,18 +22,24 @@ public class Producto {
     @Column(name = "id_producto")
     private Long idProducto;
 
+    @NotBlank(message = "{producto.nombre.requerido}")
     @Column(name = "nombre_producto", nullable = false, length = 100)
     private String nombreProducto;
 
     @Column(name = "descripcion", columnDefinition = "TEXT")
     private String descripcion;
 
+    @NotNull(message = "{producto.precio.requerido}")
+    @Positive(message = "{producto.precio.positivo}")
     @Column(name = "precio", nullable = false)
     private Double precio;
 
+    @NotNull(message = "{producto.stock.requerido}")
+    @PositiveOrZero(message = "{producto.stock.positivo}")
     @Column(name = "stock", nullable = false)
     private Integer stock = 0;
 
+    @NotNull(message = "{producto.categoria.requerida}")
     @ManyToOne
     @JoinColumn(name = "id_categoria", nullable = false)
     private Categoria categoria;

@@ -6,6 +6,7 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import jakarta.validation.constraints.NotBlank;
 
 @Entity
 @Table(name = "categorias")
@@ -16,6 +17,7 @@ public class Categoria {
     @Column(name = "id_categoria")
     private Long idCategoria;
 
+    @NotBlank(message = "{categoria.nombre.requerido}")
     @Column(name = "nombre_categoria", nullable = false, unique = true, length = 50)
     private String nombreCategoria;
 

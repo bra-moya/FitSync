@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Iniciar sesión - FitSync</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+    <div class="container mt-5" style="max-width: 420px;">
+        <div class="card shadow">
+            <div class="card-header bg-primary text-white">
+                <h2 class="mb-0" th:text="#{app.nombre}">FitSync</h2>
+            </div>
+            <div class="card-body">
+                <div class="text-end mb-2">
+                    <a href="?lang=es" class="small text-decoration-none">ES</a> /
+                    <a href="?lang=en" class="small text-decoration-none">EN</a>
+                </div>
+                <h4 class="card-title mb-4" th:text="#{login.titulo}">Iniciar sesión</h4>
+
+                <div class="alert alert-danger" th:if="${param.error}" th:text="#{login.error}">
+                    Correo o contraseña incorrectos.
+                </div>
+                <div class="alert alert-success" th:if="${param.logout}" th:text="#{login.logout}">
+                    Sesión cerrada correctamente.
+                </div>
+
+                <form th:action="@{/login}" method="post">
+                    <div class="mb-3">
+                        <label for="username" class="form-label" th:text="#{login.email}">Correo electrónico</label>
+                        <input type="email" class="form-control" id="username" name="username" required autofocus>
+                    </div>
+                    <div class="mb-3">
+                        <label for="password" class="form-label" th:text="#{login.password}">Contraseña</label>
+                        <input type="password" class="form-control" id="password" name="password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100" th:text="#{login.entrar}">Entrar</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
